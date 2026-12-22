@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360 Rotate Card</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content {
+            width: 300px;
+            height: 400px;
+
+            position: relative;
+
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+
+            position: absolute;
+
+            background-color: blue;
+            border-radius: 60px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+          
+        }
+
+        .back-card {
+            width: 100%;
+            height: 100%;
+
+            position: absolute;
+
+            background-color: green;
+            border-radius: 60px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        .content:hover {
+            transform: rotateY(180deg);
+        }
+        @keyframes back-card {
+            form{
+                 width: 0%;
+            }
+            to{
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="content">
+
+        <div class="card">
+            hyy
+        </div>
+
+        <div class="back-card">
+            hellow
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sun and Car Animation</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+       
+        .scene {
+            width: 100%;
+            height: 100vh;
+           
+            position: relative;
+            animation-name: scene;
+            animation: scene 1s linear forwards ;
+            animation-timing-function: ease-in-out;
+            animation-duration: 6s;
+        }
+
+   
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 35%;
+            background-color: green;
+            z-index: 2;
+        }
+
+    
+        .road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+            height: 150px;
+
+            background-color: #333;
+
+            z-index: 4;
+        }
+
+        
+        .road::before {
+            content: "";
+
+            position: absolute;
+            top: 50%;
+            left: 0;
+
+            width: 100%;
+
+            border-top: 6px dashed white;
+        }
+
+        
+        .sun {
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+
+            background-color: rgb(221, 221, 70);
+
+            position: absolute;
+
+            left: 70%;
+           
+
+            z-index: 1;
+
+            box-shadow: 0 0 30px 10px yellow;
+
+            animation: sun 2s linear forwards;
+        }
+
+       
+
+        
+        .car {
+            position: absolute;
+
+            bottom: 100px;
+            left: -300px;
+
+            z-index: 10;
+
+            animation: carMove 10s linear ;
+            animation-delay: 5s;
+        }
+
+        .car img {
+            width: 250px;
+            height: auto;
+        }
+
+        @keyframes scene{
+            10%{
+                
+                background-color: gray;
+            }
+            50%{
+                background-color: yellow;
+            }
+            100%{
+                background-color: skyblue;
+            }
+        }
+
+                @keyframes sun {
+
+            from {
+                bottom: -100px;
+            }
+
+            to {
+                bottom: 500px;
+            }
+
+        }
+
+        @keyframes carMove {
+
+            from {
+                left: -300px;
+            }
+
+            to {
+                left: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="scene">
+
+        <!-- Ground -->
+        <div class="ground"></div>
+
+        <!-- Road -->
+        <div class="road"></div>
+
+        <!-- Sun -->
+        <div class="sun"></div>
+
+        <!-- Car -->
+        <div class="car">
+
+            <img src="fZaPRJe15G.gif" alt="Car">
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

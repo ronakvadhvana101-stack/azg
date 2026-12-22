@@ -1,0 +1,467 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <title>Start Page</title>
+
+        <style>
+            * {
+                box-sizing: border-box;
+                line-height: 1.5;
+            }
+            body {
+                margin: 0;
+            }
+        
+            .main-wrapper {
+                background-color: #f44336;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                line-height: 1.5;
+    
+            }
+
+            .nav-btn {
+                float: left;
+                color: white;
+                text-align: center;
+                padding: 12px 24px;
+                font-family: "Lato", sans-serif;
+                font-size: 18px;
+                text-decoration: none;
+                border: none;
+            }
+            .nav-btn.active {
+                background-color: #fff;
+                color: black;
+            }
+
+        
+            .nav-btn:hover:not(.active) {
+                background-color: #fff;
+                color: black;
+                cursor: pointer;
+            }
+    
+            .clearfix::after {
+                content: "";
+                clear: both;
+                display: table;
+            }
+
+
+
+            
+            .hero-banner {
+                background-color: #f44336;
+                color: white;
+                text-align: center;
+                padding: 128px 16px;
+                margin: 0;
+                box-shadow: inset 0 2px 5px 0 rgba(0, 0, 0, 0.16);
+            }
+
+        
+            .hero-title {
+                font-family: "montserrat", sans-serif;
+                font-size: 64px;
+                font-weight: 400;
+                letter-spacing: -1px;
+                text-transform: uppercase;
+                margin: 16px;
+            }
+
+            .hero-subtitle {
+                font-family: "Lato", sans-serif;
+                font-size: 24px;
+                font-weight: 400;
+                margin: 32px;
+            }
+
+            .start-btn {
+                background-color: black;
+                color: #fff;
+                font-family: "Montserrat", sans-serif;
+                font-size: 18px;
+                font-weight: 400;
+                border: none;
+                cursor: pointer;
+                padding: 12px 24px;
+                transition: background-color 0.2s ease;
+            }
+
+            .start-btn:hover {
+                background-color: #ccc;
+                color: #000;
+            }
+
+            
+            .content-wrapper-secondary {
+                background-color: #fff;
+                padding: 64px 16px;
+                width: 100%;
+                font-family: "Montserrat", sans-serif;
+                margin: 0;
+            }
+
+            .content-container {
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+
+            .column-main-left {
+                float: left;
+                width: calc(66.66% - 40px);
+                padding-right: 40px;
+                text-align: left;
+            }
+
+        
+            .column-main-right {
+                float: left;
+                width: 33.33%;
+                text-align: center;
+            }
+
+            .column-main-left h2 {
+                font-family: "Montserrat", sans-serif;
+                font-size: 36px;
+                font-weight: 400;
+                margin: 10px 0 30px;
+            }
+
+            .content-subtitle {
+                font-family: "Lato", sans-serif;
+                font-size: 20px;
+                line-height: 1.6;
+                margin: 0 0 50px;
+            }
+
+
+            .content-text {
+                font-family: "Lato", sans-serif;
+                font-size: 16px;
+                line-height: 1.6;
+                color: #777;
+            }
+
+    
+            .icon-box-secondary {
+                padding: 40px 0;
+                font-size: 200px;
+                color: #f44336;
+            }
+
+        
+            .content-wrapper-white {
+                background-color: #f1f1f1;
+                padding: 64px 16px;
+                width: 100%;
+                margin: 0;
+            }
+
+            .content-inner-box {
+                max-width: 1000px;
+                margin: 0 auto;
+                overflow: hidden;
+            }
+
+        
+            .column-side-center {
+                float: left;
+                width: 50%;
+                text-align: center;
+            }   
+
+        
+            .column-side-text {
+                float: left;
+                width: 50%;
+                text-align: left;
+            }
+
+    
+            .icon-box-white-section {
+                padding: 64px 0;
+                font-size: 200px;
+                color: #f44334;
+            }
+
+            .content-title {
+                font-family: "Montserrat", sans-serif;
+                font-size: 36px;
+                font-weight: 400;
+                margin: 10px 0 30px;
+            }
+
+        
+            .content-wrapper-white .content-subtitle {
+                font-family: "Lato", sans-serif;
+                font-size: 18px;
+                line-height: 1.6;
+                margin: 0 0 50px;
+            }
+
+            .content-wrapper-white .content-text {
+                font-family: "Lato", sans-serif;
+                font-size: 15px;
+                line-height: 1.6;
+                color: #777;
+            }
+
+            .quote-banner {
+                background-color: #616161;
+                color: #fff;
+                text-align: center;
+                padding: 64px 16px;
+                width: 100%;
+            }
+
+            .quote-title {
+                font-family: "Montserrat", sans-serif;
+                font-size: 24px;
+                font-weight: 400;
+                margin: 16px;
+            }
+
+            footer {
+                background-color: #fff;
+                color: #000;
+                text-align: center;
+                padding: 64px;
+                width: 100%;
+            }
+
+            .social-links {
+                margin-bottom: 16px;
+                line-height: 1.5;
+            }
+
+            .social-links a {
+                color: #666;
+                font-size: 24px;
+                text-decoration: none;
+                margin: 0;
+                opacity: 0.9;
+                transition: opacity 0.2s ease;
+            }
+
+            .social-links a:hover {
+                opacity: 1.0;
+                cursor: pointer;
+            }
+
+            .footer-text {
+                font-family: "Lato", sans-serif;
+                font-size: 15px;
+                color: #000000;
+                margin: 0;
+            }
+
+            .footer-text a {
+                color: #000000;
+                text-decoration: underline;
+            }
+           @media (max-width: 667.98px) {
+
+
+    .nav-btn {
+        float: none;
+        display: inline;
+        width: 20%;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .hero-banner {
+        padding: 80px 16px;
+    }
+
+    .hero-title {
+        font-size: 35px;
+        margin: 10px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+        margin: 20px;
+    }
+
+    
+    .column-main-left,
+    .column-main-right {
+        float: none;
+        width: 100%;
+        padding-right: 0;
+    }
+    .start-btn{
+        font-style: 15px;
+        padding: 9px 12px;
+    }
+
+    .column-main-left h2 {
+        font-size: 28px;
+    }
+
+    .icon-box-secondary {
+        font-size: 120px;
+        padding: 20px 0;
+    }
+
+   
+    .column-side-center,
+    .column-side-text {
+        float: none;
+        width: 100%;
+    }
+
+    .content-title {
+        font-size: 28px;
+    }
+
+    .icon-box-white-section {
+        font-size: 120px;
+        padding: 20px 0;
+    }
+    .quote-title {
+        font-size: 19px;
+    }
+
+   
+    footer {
+        padding: 40px 16px;
+    }
+}
+            
+        </style>
+    </head>
+
+    <body>
+
+    
+        <div class="main-wrapper clearfix">
+
+        
+            <a href="#" class="nav-btn active">Home</a>
+
+        
+            <a href="#" class="nav-btn">Link 1</a>
+            <a href="#" class="nav-btn">Link 2</a>
+            <a href="#" class="nav-btn">Link 3</a>
+            <a href="#" class="nav-btn">Link 4</a>
+
+        </div>
+
+        
+        <header class="hero-banner">
+            
+            <h1 class="hero-title">START PAGE</h1>
+            <P class="hero-subtitle">Template by w3.css</P>
+            <button type="button" class="start-btn">Get Started</button>
+        </header>
+
+        
+        <div class="content-wrapper-secondary clearfix">
+            <div class="content-container">
+                
+                <div class="column-main-left">
+                    <h2>Lorem Ipsum</h2>
+                    <p class="content-subtitle">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                        sed do eiusmod tempor incididunt ut labore et dolore magna
+                        aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                        ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                    <p class="content-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                        sed do eiusmod tempor incididunt ut labore et dolore magna
+                        aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                        ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                        Excepteur sint occaecat cupidatat non proident, sunt in
+                        culpa qui officia deserunt mollit anim id est laborum
+                        consectetur adipiscing elit, sed do eiusmod tempor incididunt
+                        ut labore et dolore magna aliqua.
+                    </p>
+                </div>
+
+        
+                <div class="column-main-right">
+                    <div class="icon-box-secondary">
+                        <i class="fa fa-anchor"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+        <div class="content-wrapper-white clearfix">
+            <div class="content-inner-box">
+            
+                <div class="column-side-center">
+                    <div class="icon-box-white-section">
+                        <i class="fa fa-coffee"></i>
+                    </div>
+                </div>
+
+                <div class="column-side-text">
+                    <h2 class="content-title">Lorem Ipsum</h2>
+                    <p class="content-subtitle">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed 
+                        do eiusmod tempor incididunt ut labore et dolore magna 
+                        aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
+                        ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                    <p class="content-text">x
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod 
+                        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim 
+                        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea 
+                        commodo consequat. Excepteur sint occaecat cupidatat non proident, 
+                        sunt in culpa qui officia deserunt mollit anim id est laborum consectetur 
+                        adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore 
+                        magna aliqua.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="quote-banner">
+            <p class="quote-title">Quote of the day: live life</p>
+        </div>
+
+        
+        <footer>
+            
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-square-snapchat"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+
+            <p class="footer-text">
+                Powered by <a href="https://w3schools.com" target="_blank" rel="noopener">w3.css</a>
+            </p>
+        </footer>
+        <script src="./scripat.js"></script>
+    </body>
+    </html>

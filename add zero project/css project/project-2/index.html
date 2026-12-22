@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .progress {
+            width: 30vmax;
+            height: 50px;
+            min-width: 100vh;
+            /* background-color: orange; */
+            border: 1px solid black;
+            border-radius: 30px;
+        }
+
+        .bar {
+            height: 50px;
+            width: 50%;
+            background: linear-gradient(to right,
+                    red,
+                    orange,
+                    yellow,
+                    green,
+                    blue,
+                    purple);
+                    border-radius: 30px;
+                    animation-name: bar;
+                    
+                      animation-duration: 3000ms;
+                      animation-iteration-count: infinite;
+                      animation: rainbow 3s liner infinite;
+                    
+        }
+        
+    @keyframes bar {
+    from {
+      width: 0%;
+      background-color: red;
+     }
+     
+    to {
+         width: 100%;
+         background-position: 200% 0%;
+         background-color: purple;
+
+     }
+    }
+    </style>
+</head>
+
+<body>
+    <div class="progress">
+        <div class="bar"></div>
+    </div>
+</body>
+
+</html>

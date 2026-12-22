@@ -1,0 +1,444 @@
+.contact_section {
+    width: 100%;
+    min-height: 620px;
+    background-color: #262526;
+    padding: 80px 0 60px;
+}
+
+.contact_section .container {
+    width: 1280px;
+    max-width: 90%;
+    margin: 0 auto;
+    position: relative;
+    min-height: 520px;
+}
+
+.contact_main {
+    width: 420px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.contact_title {
+    margin: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ffffff;
+    width: 270px;
+    font-size: 42px;
+    line-height: 52px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: capitalize;
+}
+
+.contact_form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.email_btn {
+    width: 420px;
+    height: 52px;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid #666666;
+    outline: none;
+    background-color: transparent;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.email_btn::placeholder {
+    color: #ffffff;
+    opacity: 1;
+    text-transform: uppercase;
+}
+
+textarea.email_btn {
+    height: 60px;
+    resize: none;
+    padding-top: 10px;
+}
+
+.pink_btn:hover {
+    background-color: #ffffff;
+    color: #fc95c4;
+}
+
+
+/* LOCATION */
+
+.location_text {
+    position: absolute;
+    left: 520px;
+    top: 12px;
+}
+
+.location_text ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.location_text li {
+    white-space: nowrap;
+}
+
+.location_text a {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.info_item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    margin-right: 10px;
+    color: #ffffff;
+}
+
+.info_item i {
+    font-size: 22px;
+}
+
+.location_text li:first-child .info_item {
+    color: #fc95c4;
+}
+
+
+/* NEWSLETTER */
+
+.mail_main {
+    position: absolute;
+    left: 600px;
+    top: 180px;
+}
+
+.newsletter_text {
+    margin: 0 0 18px;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 400;
+    color: #ffffff;
+    text-transform: capitalize;
+}
+
+.mail_main .form-group {
+    width: 600px;
+    height: 62px;
+    margin: 0;
+    display: flex;
+    overflow: visible;
+    background-color: transparent;
+}
+
+.update_mail {
+    width: 470px;
+    height: 62px;
+    padding: 0 18px;
+    border: none;
+    outline: none;
+    background-color: #ffffff;
+    font-size: 18px;
+    color: #222222;
+}
+
+.update_mail::placeholder {
+    color: #4a4a4a;
+    opacity: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.subscribe_btn {
+    width: 130px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fc95c4;
+    font-size: 16px;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.subscribe_btn:hover {
+    background-color: #ffffff;
+    color: #fc95c4;
+}
+
+
+/* SOCIAL ICON */
+
+.footer_social_icon {
+    position: absolute;
+    right: 0;
+    top: 330px;
+}
+
+.footer_social_icon ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    list-style: none;
+}
+
+.footer_social_icon li {
+    margin: 0;
+    padding: 0;
+}
+
+.footer_social_icon a {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #252525;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer_social_icon i {
+    font-size: 20px;
+}
+
+.footer_social_icon a:hover {
+    background-color: #fc95c4;
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   TABLET
+   768px - 991px
+===================================================== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .contact_section {
+        padding: 60px 0 50px;
+    }
+
+    .contact_section .container {
+        width: 94%;
+        max-width: 94%;
+        min-height: auto;
+    }
+
+    .contact_main {
+        width: 42%;
+    }
+
+    .contact_title {
+        width: 230px;
+        font-size: 34px;
+        line-height: 42px;
+    }
+
+    .email_btn {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .location_text {
+        left: 47%;
+        top: 5px;
+    }
+
+    .location_text ul {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .location_text a {
+        font-size: 12px;
+    }
+
+    .mail_main {
+        left: 47%;
+        top: 160px;
+        width: 48%;
+    }
+
+    .mail_main .form-group {
+        width: 100%;
+        height: 52px;
+    }
+
+    .update_mail {
+        width: calc(100% - 110px);
+        height: 52px;
+        font-size: 14px;
+    }
+
+    .subscribe_btn {
+        width: 110px;
+        height: 52px;
+        font-size: 13px;
+    }
+
+    .footer_social_icon {
+        right: 0;
+        top: 300px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+   0px - 767px
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .contact_section {
+        min-height: auto;
+        padding: 50px 0;
+    }
+
+    .contact_section .container {
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        padding: 0 20px;
+    }
+
+    /* CONTACT FORM */
+
+    .contact_main {
+        width: 100%;
+        position: relative;
+        left: auto;
+        top: auto;
+    }
+
+    .contact_title {
+        width: 100%;
+        font-size: 30px;
+        line-height: 40px;
+        text-align: center;
+    }
+
+    .contact_form {
+        margin-top: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .email_btn {
+        width: 100%;
+        height: 48px;
+        font-size: 14px;
+    }
+
+    textarea.email_btn {
+        height: 90px;
+    }
+
+
+    /* LOCATION */
+
+    .location_text {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: 45px;
+    }
+
+    .location_text ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .location_text li {
+        width: 100%;
+        white-space: normal;
+        margin: 0;
+    }
+
+    .location_text a {
+        font-size: 13px;
+    }
+
+
+    /* NEWSLETTER */
+
+    .mail_main {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    .newsletter_text {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .mail_main .form-group {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .update_mail {
+        width: 100%;
+        height: 50px;
+        font-size: 14px;
+    }
+
+    .subscribe_btn {
+        width: 100%;
+        height: 50px;
+        font-size: 14px;
+    }
+
+
+    /* SOCIAL ICON */
+
+    .footer_social_icon {
+        position: relative;
+        right: auto;
+        top: auto;
+        margin-top: 35px;
+    }
+
+    .footer_social_icon ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .footer_social_icon a {
+        width: 42px;
+        height: 42px;
+    }
+
+    .footer_social_icon i {
+        font-size: 18px;
+    }
+}

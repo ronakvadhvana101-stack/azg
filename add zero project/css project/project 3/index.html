@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.typing {
+    width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+
+    border-right: 3px solid black;
+    
+
+    animation: typing 7s steps(27) infinite;
+    font-size: 50px;
+        
+}
+
+
+@keyframes typing {
+    from {
+        width: 0;
+        
+    }
+
+    to {
+        width:40%;
+        
+    }
+}
+
+</style>
+</head>
+<body>
+     <p class="typing">
+       my name is ronak vadhavana
+    </p>
+</body>
+
+</html>
