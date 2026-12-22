@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Number Guess Game</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        input {
+            padding: 10px;
+            width: 220px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Number Guess Game</h2>
+
+    <p>Guess a number between 1 to 100</p>
+
+    <input type="number" id="guess" placeholder="Enter your number">
+
+    <button>Guess</button>
+
+    <button>Clear</button>
+
+    <p id="message">Your result will show here</p>
+
+    <p id="attempts">Attempts: 0</p>
+
+    <script>
+
+        let guess = document.getElementById("guess");
+
+        let message = document.getElementById("message");
+
+        let attemptsText = document.getElementById("attempts");
+
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+        console.log(randomNumber);
+
+        let attempts = 0;
+
+        let guessBtn = document.querySelector("button");
+
+        let clearBtn = document.querySelectorAll("button")[1];
+
+
+        guessBtn.addEventListener("click", function () {
+
+            let userNumber = Number(guess.value);
+
+            if (guess.value === "" || userNumber < 1 || userNumber > 100) {
+
+                message.innerHTML = "Enter number between 1 to 100";
+
+                return;
+
+            }
+
+            attempts++;
+
+            attemptsText.innerHTML = "Attempts: " + attempts;
+
+            if (userNumber === randomNumber) {
+
+                message.innerHTML = "Correct Guess!";
+
+            }
+
+            else if (userNumber > randomNumber) {
+
+                message.innerHTML = "Too High!";
+
+            }
+
+            else {
+
+                message.innerHTML = "Too Low!";
+
+            }
+
+        });
+
+        clearBtn.addEventListener("click", function () {
+
+            guess.value = "";
+
+            attempts = 0;
+
+            attemptsText.innerHTML = "Attempts: 0";
+
+            message.innerText = "Your result will show here";
+
+            randomNumber = Math.floor(Math.random() * 100) + 1;
+
+            console.log(randomNumber);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
