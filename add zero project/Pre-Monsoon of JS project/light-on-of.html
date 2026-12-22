@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light On/Off</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #14161a;
+        color: #f4f4f5;
+        transition: background 0.3s ease;
+      }
+      /* લાઇટ ચાલુ થતા બેકગ્રાઉન્ડ સફેદ થશે */
+      body.light-on {
+        background: #ffffff;
+        color: #18181b;
+      }
+      .card {
+        text-align: center;
+        padding: 2rem;
+        border-radius: 16px;
+        border: 1px solid currentColor;
+      }
+      .bulb {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 1.25rem;
+        border-radius: 50%;
+        background: #3f3f46;
+        box-shadow: none;
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+      }
+      body.light-on .bulb {
+        background: #facc15;
+        box-shadow: 0 0 40px #fde047;
+      }
+      button {
+        padding: 0.7rem 1.4rem;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        background: #2563eb;
+        color: #fff;
+      }
+    </style>
+</head>
+<body>
+    <div class="card">
+      <div class="bulb" aria-hidden="true"></div>
+      <button id="toggleBtn" type="button">Turn ON</button>
+    </div>
+
+    <script>
+     const btn = document.getElementById("toggleBtn")
+     let isOn = false  
+
+     btn.addEventListener("click" , ()=> {
+       isOn = !isOn; 
+       document.body.classList.toggle("light-on")
+       btn.textContent = isOn ? "Turn OFF" : "Turn ON";
+     })
+    </script>
+</body>
+</html>

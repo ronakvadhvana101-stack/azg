@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f3f1ff;
+            padding: 40px 20px;
+        }
+
+        .app {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6548d9;
+            margin-bottom: 25px;
+        }
+
+        .create-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #6548d9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .note-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-btn {
+            background: red;
+        }
+
+        @media(max-width: 600px) {
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <h1>My Notes</h1>
+
+        <div class="create-box">
+
+            <h2>Create Note</h2>
+
+            <textarea id="noteInput"
+                placeholder="Write your note..."></textarea>
+
+            <button id="addBtn">Add Note</button>
+
+        </div>
+
+        <h2>All Notes</h2>
+
+        <input type="text" id="searchInput"
+            placeholder="Search Notes...">
+
+        <h3 id="totalNotes">0 Notes</h3>
+
+        <div id="notesContainer" class="notes-grid"></div>
+
+    </div>
+
+
+    <script>
+
+        let noteInput = document.getElementById("noteInput");
+
+        let addBtn = document.getElementById("addBtn");
+
+        let notesContainer = document.getElementById("notesContainer");
+
+        let searchInput = document.getElementById("searchInput");
+
+        let totalNotes = document.getElementById("totalNotes");
+
+
+        let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+        addBtn.addEventListener("click", function () {
+
+            let value = noteInput.value;
+
+            if (value.trim() === "") {
+
+                alert("Please write a note");
+
+            }
+            else {
+
+                notes.push(value);
+
+                localStorage.setItem("notes", JSON.stringify(notes));
+
+                noteInput.value = "";
+
+                showNotes();
+
+            }
+
+        });
+        function showNotes() {
+
+            notesContainer.innerHTML = "";
+
+            totalNotes.innerText = notes.length + " Notes";
+
+            for (let i = 0; i < notes.length; i++) {
+
+                let card = document.createElement("div");
+
+                card.className = "note-card";
+
+                let p = document.createElement("p");
+
+                p.innerText = notes[i];
+
+                let btn = document.createElement("button");
+
+                btn.innerText = "Delete";
+
+                btn.className = "delete-btn";
+
+                btn.addEventListener("click", function () {
+
+                    notes.splice(i, 1);
+
+                    localStorage.setItem("notes", JSON.stringify(notes));
+
+                    showNotes();
+
+                });
+
+                card.appendChild(p);
+
+                card.appendChild(btn);
+
+                notesContainer.appendChild(card);
+
+            }
+
+        }
+        searchInput.addEventListener("input", function () {
+
+            let search = searchInput.value.toLowerCase();
+
+            let cards = document.querySelectorAll(".note-card");
+
+            for (let i = 0; i < notes.length; i++) {
+
+                if (notes[i].toLowerCase().includes(search)) {
+
+                    cards[i].style.display = "block";
+
+                }
+                else {
+
+                    cards[i].style.display = "none";
+
+                }
+
+            }
+
+        });
+
+
+        showNotes();
+
+    </script>
+
+</body>
+
+</html>

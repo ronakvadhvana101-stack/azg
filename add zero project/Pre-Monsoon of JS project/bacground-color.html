@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- styling ======  -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background: #ffffff;
+            transition: background 0.3s ease;
+        }
+
+        .card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            margin-bottom: 1.2rem;
+            color: #18181b;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer;
+            background: #18181b;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2 id="colorCode">#FFFFFF</h2>
+        <button id="changeBtn" type="button">Change Color</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById("changeBtn")
+        const colortext = document.getElementById("colorCode")
+
+        btn.addEventListener("click", () => {
+            const randomhex = "#" + Math.floor(Math.random() * 16777215).toString(16).toUpperCase()
+
+            document.body.style.background = randomhex ;
+            colortext.textContent = randomhex
+        })
+    </script>
+</body>
+
+</html>

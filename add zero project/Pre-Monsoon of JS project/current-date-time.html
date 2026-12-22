@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <====== styling ===== > -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: Arial, sans-serif;
+        }
+
+        .clock-box {
+            width: 380px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
+            color: white;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        #time {
+            font-size: 42px;
+            color: #00e5ff;
+            margin-bottom: 20px;
+        }
+
+        #date {
+            font-size: 18px;
+            color: #ddd;
+        }
+    </style>
+</head> 
+
+<body>
+    <div class="clock-box">
+        <h1 id="greeting">Good Morning</h1>
+        <h2 id="time">00 : 00 : 00</h2>
+        <h3 id="date">00/00/0000</h3>
+    </div>
+
+    <script>
+        function showtime(params) {
+            let currentTime = new Date();
+            let hours = currentTime.getHours();
+            let greeting = document.getElementById("greeting");
+
+
+            document.getElementById("time").innerHTML =
+                currentTime.toLocaleTimeString();
+
+            document.getElementById("date").innerHTML =
+                currentTime.toLocaleDateString();
+
+            if (hours < 12) {
+                greeting.innerHTML = "Good Morning"
+            } else if (hours < 17) {
+                greeting.innerHTML = "Good Afternoon";
+            } else if (hours < 21) {
+                greeting.innerHTML = "Good Evening";
+            } else {
+                greeting.innerHTML = "Good Night";
+            }
+        }
+        showtime()
+        setInterval(showtime, 1000);
+    </script>
+</body>
+
+</html>
