@@ -628,5 +628,90 @@ console.log(result.summary());
    evensum() 
 
 //    5/  ===== > 
+let num7= 123456 ; 
+let count = 0 ;
 
+while (num7 > 0 ) {
+    num7 = Math.floor(num7 / 10);
+    count++
+} 
+console.log(count) 
 
+// 6 / === >  
+
+let num8= 123456 ; 
+let reverce = 0 ;  
+
+while (num8 > 0 ) {
+    digit = num8 % 10 
+  reverce = reverce * 10 + digit  
+   num8 = Math.floor(num8 / 10)
+}
+console.log(reverce)  
+
+// 7 / === >  
+
+let num9 = 121;
+let original1 = num9;
+let palindrome = 0;
+
+while (num9 > 0) {
+    let digit = num9 % 10;
+    palindrome = palindrome * 10 + digit;
+    num9 = Math.floor(num9 / 10);
+}
+
+if (original1 === palindrome) {
+    console.log("Palindrome Number");
+} else {
+    console.log("Not Palindrome Number");
+} 
+console.log(palindrome);  
+
+// 7 / === >  
+
+let num10 = 121;
+let sum1 = 0; 
+
+while (num10 > 0 ) { 
+    digit = num10 % 10 ;
+    sum1 += digit
+    num10 = Math.floor(num10 / 10)
+}
+console.log(sum1) 
+
+// / 8 / === >   
+
+function squre(num) { 
+    let original = num 
+let palindrome = 0;
+   while (num > 0 ) {
+     
+    digit = num % 10; 
+    palindrome = palindrome * 10 + digit 
+    num = Math.floor(num / 10)
+
+   }
+if(original === palindrome ) {
+    console.log("palindrome")
+}else {
+    console.log("not palindrome")
+}
+}
+squre(121); 
+
+// / 9 / === > 
+function fibonacci(n) {
+    let first = 0;
+    let second = 1;
+
+    for (let i = 0; i < n; i++) {
+        console.log(first);
+
+        let next = first + second;
+        first = second;
+        second = next;
+    }
+}
+
+fibonacci(5);
