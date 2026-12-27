@@ -1,5 +1,4 @@
-index.html
-100%
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,155 +9,61 @@ index.html
 </head>
 
 <body>
-    <div>
-        <h2>Student Form</h2>
-        <form id="studentForm" action="">
-            <input type="hidden" name="studentEditId">
-            <input type="text" name="name" placeholder="name"><br><br>
-            <input type="number" name="age" placeholder="age"><br><br>
-            <input type="tel" name="phone" placeholder="phone"><br><br>
-            <select name="course">
-                <option value="">--course--</option>
-                <option value="MERN">MERN</option>
-                <option value="DSA/Java">DSA/Java</option>
-            </select>
-            <br><br>
-            <!-- <label>
-                <input type="radio" name="gender" value="male" />
-                Male
-            </label>
-            <label>
-                <input type="radio" name="gender" value="female" />
-                Female
-            </label>
-            <label>
-                <input type="radio" name="gender" value="other" />
-                Other
-            </label><br><br> -->
-            <button type="submit">Add</button>
-        </form>
-    </div>
-    <div>
-        <h2>Students List</h2>
-        <table id="studentList" border="1">
-            <thead>
-                <tr>
-                    <th>id</th>
-                    <th>name</th>
-                    <th>age</th>
-                    <th>phone</th>
-                    <th>course</th>
-                    <!-- <th>gender</th> -->
-                    <th>action</th>
-                </tr>
-            </thead>
-            <tbody>
-
-            </tbody>
-        </table>
-    </div>
+    <div id="display"></div>
 
     <script>
-        let students = JSON.parse(localStorage.getItem("_students") || "[]");
-        const studentFormEle = document.getElementById("studentForm");
-        const studentListEle = document.getElementById("studentList");
+        const getProducts = async () => {
+            try {
+                const res = await fetch('https://dummyjson.com/products?limit=1000')
 
-        window.addEventListener("load", () => showStudents(students));
+                if (!res.ok) throw new Error('Request failed: ' + res.statusText);
 
-        //1 submitForm
-        studentFormEle.addEventListener("submit", (e) => manageStudent(e));
+                const data = await res.json();
 
-        function manageStudent(e) {
-            e.preventDefault();
+                showProducts(data);
 
-            //2 get form data
-            const data = Object.fromEntries(new FormData(studentFormEle));
-            const isValid = Object.values(data).includes("");
-
-            //3 validate data
-            // if (isValid) return alert("All fields are required");
-
-            if (data?.studentEditId) {
-                debugger;
-                const updatedStudent = students.map((s) => {
-                    if(s.id === data.studentEditId) {
-                        delete data.studentEditId;
-
-                        return { ...s, ...data, updatedAt: new Date().toLocaleString() }
-                    } else {
-                        return s
-                    }
-                });
-                students = updateStudent;
-                console.log(students);
-            } else {
-                //4 create data
-                 delete data.studentEditId;
-                const payload = {
-                    ...data,
-                    id: crypto.randomUUID(),
-                    createdAt: new Date().toLocaleString(),
-                    updatedAt: new Date().toLocaleString()
-                }
-                //5 store new data
-                students.push(payload);
-                
+            } catch (err) {
+                console.log(err.message);
+            } finally {
+                console.log('Request finished');
             }
+        };
 
-            //6 proccess finish
-            studentFormEle.reset();
 
-            // send to show
-            showStudents(students);
-        }
+        getProducts();
 
-        function showStudents(students) {
-
-            if (!students || !Array.isArray(students)) return;
-
-            localStorage.setItem("_students", JSON.stringify(students));
-
+        function showProducts(data) {
             let html = "";
+            html += `<h1>Products List <small>${data.limit}/${data.total}</small></h1>`;
+            html += `<table border="1">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>image</th>
+                        <th>price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>`
+                data.products.forEach((p) => {
+                    html +=
+                        `<tr>
+                            <td>${p.id}</td>
+                            <td>${p.title}</td>
+                            <td><img src="${p.thumbnail}" alt="${p.title}" style="width:100px" /></td>
+                            <td>$${p.price}</td>
+                            <td><button type="button">view more</button></td>
+                        </tr>`
+                    })
+            html += `
+                </tbody>
+            </table>`
 
-            students.forEach((student) => {
-                html += `<tr>
-                    <td>${student.id}</td>
-                    <td>${student.name}</td>
-                    <td>${student.age}</td>
-                    <td>${student.phone}</td>
-                    <td>${student.course}</td>
-                    <td>
-                        <button type="button" onclick="deleteStudent('${student.id}')">D</button>
-                        <button type="button" onclick="updateStudent('${student.id}')">U</button>
-                    </td>
-                </tr>`
-            });
-
-            studentListEle.getElementsByTagName("tbody")[0].innerHTML = html;
-
-        }
-
-        function deleteStudent(id) {
-
-            const studentIndex = students.findIndex((s) => s.id === id);
-            if (studentIndex === -1) return alert("Student not found to delete");
-
-            students.splice(studentIndex, 1);
-
-            showStudents(students);
-        }
-
-        function updateStudent(id) {
-            const student = students.find((s) => s.id === id);
-            if (!student) return alert("Student not found to update");
-
-            studentFormEle.elements["name"].value = student.name;
-            studentFormEle.elements["age"].value = student.age;
-            studentFormEle.elements["phone"].value = student.phone;
-            studentFormEle.elements["course"].value = student.course;
-            studentFormEle.elements["studentEditId"].value = student.id;
+            document.getElementById("display").innerHTML = html;
         }
     </script>
 </body>
 
 </html>
+Page 

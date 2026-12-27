@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0001;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+
+        .form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .submit {
+            background: #2563eb;
+        }
+
+        .clear {
+            background: #64748b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .edit {
+            background: #f59e0b;
+        }
+
+        .delete {
+            background: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Student Management</h2>
+
+        <div class="form">
+            <input type="text" id="firstname" placeholder="First Name">
+
+            <input type="text" id="lastname" placeholder="Last Name">
+
+            <input type="number" id="rollnumber" placeholder="Roll Number">
+
+            <button class="submit">Submit</button>
+            <button class="clear">Clear</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Roll Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="student-list">
+                <tr data-index="${index}">
+                    <td>Dear</td>
+                    <td>Programing</td>
+                    <td>14</td>
+                    <td>
+                        <button class="edit" onclick="editStudent">Edit</button>
+                        <button class="delete">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+    <script>
+        //    creat a new data ===== > 
+        let firstname = document.getElementById("firstname")
+        let lastname = document.getElementById("lastname")
+        let rollnumber = document.getElementById("rollnumber")
+
+        let submit = document.querySelector(".submit");
+        let studentList = document.querySelector(".student-list");
+        let students = [];
+        submit.addEventListener("click", function () {
+            // validation === > 
+            if (firstname.value === "" || lastname.value === "" || rollnumber.value === "") {
+                alert("please fill All fill")
+                return;
+            }
+            //  creat object ==== >
+            let Student = {
+                firstname: firstname.value,
+                lastname: lastname.value,
+                rollnumber: rollnumber.value
+            }
+            // add object ===== >
+            students.push(Student);
+            ShowStudents();
+        });
+
+        // read ===== > 
+        function ShowStudents() {
+
+            studentList.innerHTML = "";
+
+            students.forEach(function (student) {
+
+                studentList.innerHTML += `
+            <tr>
+                <td>${student.firstname}</td>
+                <td>${student.lastname}</td>
+                <td>${student.rollnumber}</td>
+                <td>
+                    <button class="edit">Edit</button>
+                    <button class="delete">Delete</button>
+                </td>
+            </tr>
+        `;
+            });
+
+        }
+
+
+//         // updated data ===== >  
+//         studentList.addEventListener("click", function (e) {
+
+//             if (e.target.classList.contains("edit")) {
+
+//                 let row = e.target.closest("tr");
+
+//                 let index = row.dataset.index;
+
+//                 function editStudent(index) {
+
+//     let newName = prompt("Enter First Name");
+//     let newLastName = prompt("Enter Last Name");
+//     let newRollNumber = prompt("Enter Roll Number");
+
+//     students[index].firstname = newName;
+//     students[index].lastname = newLastName;
+//     students[index].rollnumber = Number(newRollNumber);
+
+//     console.log(students[index]);
+// }
+
+//                 editStudent(index);
+//             }
+//         });
+ 
+//    delete data ===== >  
+studentList.addEventListener("click", function(e) {
+
+    if (e.target.classList.contains("delete")) {
+
+        let index = e.target.parentElement.parentElement.rowIndex - 1;
+
+        students.splice(index, 1);
+
+        ShowStudents();
+    }
+
+});
+
+ </script>
+</body>
+
+</html>
