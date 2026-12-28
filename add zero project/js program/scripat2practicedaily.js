@@ -556,7 +556,7 @@
 //         if (num % 2 === 0) {
 //             even301.push(num);
 //             sum = sum + num
-          
+
 //         }
 //     }
 
@@ -686,7 +686,7 @@
 //     let original = num 
 // let palindrome = 0;
 //    while (num > 0 ) {
-     
+
 //     digit = num % 10; 
 //     palindrome = palindrome * 10 + digit 
 //     num = Math.floor(num / 10)
@@ -722,48 +722,48 @@ fibonacci(5);
 
 function palindromeNumber(num) {
     let original = num
-  let palindrome = 0 ; 
+    let palindrome = 0;
     while (num > 0) {
-     digit = num % 10 ; 
-     palindrome = palindrome * 10 + digit; 
-     num = Math.floor(num / 10)
+        digit = num % 10;
+        palindrome = palindrome * 10 + digit;
+        num = Math.floor(num / 10)
 
-  }
-     if (palindrome === original) {
-      console.log("palindrome")
-     }else {
+    }
+    if (palindrome === original) {
+        console.log("palindrome")
+    } else {
         console.log("not palindrome")
-     }
-}
-palindromeNumber(121);  
-
-//   11 ===>  
-    
-function CountVowels(str) {
-let count = 0; 
-for (let  i= 0; i < str.length; i++) {
-    if (
-        str[i] === "a" || 
-        str[i] === "e" ||
-        str[i] === "i" ||
-        str[i] === "o" ||
-        str[i] === "u" 
-    ) {
-        count++;
     }
 }
-return count
-}
-console.log(CountVowels("javascriapt"))  
+palindromeNumber(121);
 
-function factorial(num) { 
-let fact = 1 ;
-    for (let  i = 1; i <= num; i++) {
-       fact = fact * i
+//   11 ===>  
+
+function CountVowels(str) {
+    let count = 0;
+    for (let i = 0; i < str.length; i++) {
+        if (
+            str[i] === "a" ||
+            str[i] === "e" ||
+            str[i] === "i" ||
+            str[i] === "o" ||
+            str[i] === "u"
+        ) {
+            count++;
+        }
+    }
+    return count
+}
+console.log(CountVowels("javascriapt"))
+
+function factorial(num) {
+    let fact = 1;
+    for (let i = 1; i <= num; i++) {
+        fact = fact * i
     }
     return fact;
 }
-console.log(factorial(5)) 
+console.log(factorial(5))
 
 // 12/  ===== > 
 function fibonacci(n) {
@@ -779,14 +779,14 @@ function fibonacci(n) {
     }
 }
 
-fibonacci(1); 
+fibonacci(1);
 
 // 13/ ==== >  
- 
+
 let row = 5;
-for(let i = 0 ; i <= row ; i++) {
-    let str  = "" ;
-    for (let j = 0 ; j <= i ; j++) {
+for (let i = 0; i <= row; i++) {
+    let str = "";
+    for (let j = 0; j <= i; j++) {
         str += "*"
     }
     console.log(str)
@@ -795,14 +795,14 @@ for(let i = 0 ; i <= row ; i++) {
 // 14/ ==== >   
 
 
-let rows = 5 ;
-for(let i = rows ; i >= 1 ; i--) {
-   let str1 = ""
-   for(let j = 1 ; j <= i ; j++) {
-    str1 += "*"
-   }
-   console.log(str1)
-} 
+let rows = 5;
+for (let i = rows; i >= 1; i--) {
+    let str1 = ""
+    for (let j = 1; j <= i; j++) {
+        str1 += "*"
+    }
+    console.log(str1)
+}
 // 15 / ===== > 
 let str = "aabbc";
 
@@ -816,12 +816,389 @@ for (let char of str) {
     }
 }
 
-console.log(frequency); 
+console.log(frequency);
 
 // 16 / ===== > 
 let num = "RONAK";
 
 let first = num[0]
-let last = num[num.length-1]
+let last = num[num.length - 1]
 console.log(first)
 console.log(last)
+//   17 ===== >
+
+let wodes = "react"
+let result = wodes.charAt(0).toUpperCase("") + wodes.slice("1")
+console.log(result)
+//   18 ===== > 
+
+let str1 = "madam"
+let palindrome = "";
+for (let i = str1.length - 1; i >= 0; i--) {
+    palindrome += str1.charAt(i)
+    if (str1 === palindrome) {
+        console.log("palindrome")
+    } else {
+        console.log("not a palindrome");
+
+    }
+}
+
+// 19 / ==== >   
+
+let star = 5;
+
+for (let i = 1; i <= star; i++) {
+    let all = ""
+    for (let j = 0; j < i; j++) {
+        all += "*";
+    }
+    console.log(all)
+}
+
+// 20 / ======>  
+
+let str2 = "aabbcc"
+let frequency1 = {};
+for (let char of str2) {
+    if (frequency1[char]) {
+        frequency1[char]++;
+    } else {
+        frequency1[char] = 1
+    }
+} console.log(frequency1)
+
+// 21 / ======>
+
+let str3 = "aabbcc";
+
+for (let i = 0; i < str.length; i++) {
+    let count = 0;
+
+    for (let j = 0; j <= str3.length; j++) {
+        if (str3[i] === str3[j]) {
+            count++;
+        }
+    }
+    if (count === 1) {
+        console.log(str3[i])
+    }
+}
+
+// 22 / ==== >  
+let str4 = "aabbcc";
+let result2 = "";
+
+for (let i = 0; i < str4.length; i++) {
+    let char = str4.charAt(i);
+
+    if (!result2.includes(char)) {
+        result2 += char;
+    }
+}
+
+console.log(result2);
+
+// 23 ===== > 
+
+let worde = "hello worde"
+let reverce = "";
+
+for (let i = worde.length - 1; i >= 0; i--) {
+    reverce += worde.charAt(i);
+}
+console.log(reverce)
+
+// 25 / ====== >  
+
+let a = "listen";
+let b = "silent";
+
+let result1 = a.toLowerCase().split("").sort().join("");
+let result3 = b.toLowerCase().split("").sort().join("");
+
+if (result1 === result3) {
+    console.log(true)
+} else {
+    console.log(false)
+}
+
+// 26 / ======>  
+
+let str5 = "ronak";
+let palindrome1 = "";
+for (let i = str5.length - 1; i >= 0; i--) {
+    palindrome1 += str5
+}
+if (str5 === palindrome1) {
+    console.log(true)
+} else {
+    console.log(false)
+}
+
+// 27 / ======> 
+
+let char = 'Abc@123'
+let UpperCase = ""
+let LowerCase = ""
+let digit12 = ""
+let special = ""
+
+for (let i = 0; i <= char.length; i++) {
+    if (char[i] >= "A" && char[i] <= "Z") {
+        UpperCase += char[i]
+    } else if (char[i] >= "a" && char[i] <= "z") {
+        LowerCase += char[i]
+    } else if (char[i] >= "0" && char[i] <= "9") {
+        digit12 += char[i]
+    } else {
+        special += char[i]
+    }
+}
+
+console.log("UpperCase" + UpperCase)
+console.log("LowerCase" + LowerCase)
+console.log("digit12" + digit12)
+console.log("special" + special)
+
+// 28 / ====== >  
+let str6 = "AbC";
+let result4 = "";
+
+for (let i = 0; i < str6.length; i++) {
+    let char = str6.charAt(i);
+
+    if (char === char.toUpperCase()) {
+        result4 += char.toLowerCase();
+    } else {
+        result4 += char.toUpperCase();
+    }
+}
+
+console.log(result4);
+
+// 29 / ====== > 
+
+let wodes1 = "a@b#1";
+let special1 = "";
+
+for (let i = 0; i < wodes1.length; i++) {
+    let char = wodes1.charAt(i);
+
+    if (/[a-zA-Z0-9 ]/.test(char)) {
+        special1 += char;
+    }
+}
+
+console.log(special1);
+
+
+// 30 / ====== > 
+let str7 = "hello world";
+
+let words = str7.split(" ");
+let result5 = words[0];
+
+for (let i = 1; i < words.length; i++) {
+    result5 += words[i].charAt(0).toUpperCase() + words[i].slice(1);
+}
+
+console.log(result5);
+
+// date = 12 /27 /2026  ====== > 
+// 1 / 
+let arr = 12345;
+let reverse = 0;
+while (arr > 0) {
+    digit12 = arr % 10;
+    reverse = reverse * 10 + digit12
+    arr = Math.floor(arr / 10)
+}
+console.log(reverse)
+// 2 / =====> 
+let num1 = [12345];
+let reverse1 = 0;
+
+for (let char of num1) {
+    let result = char.toString();
+    reverse1 = result.split("").reverse("").join("");
+}
+console.log(reverse1)
+
+// 3 / =====>  
+function CountVowels(arr) {
+    let count = 0;
+    let vowels = "aeiou"
+    for (let i = 0; i < arr.length; i++) {
+        if (vowels.includes(arr[i])) {
+            count++
+        }
+    }
+    return count
+}
+console.log(CountVowels("javascript"));
+
+// 4 /  
+
+let arr1 = [10, 20, 30, 59, 48, 70, 100];
+let largest = 0
+for (let i = 0; i < arr1.length; i++) {
+    if (arr1[i] > largest) {
+        largest = arr1[i]
+    }
+
+}
+console.log("largest" + largest);
+
+// 5 / ======> 
+let arr2 = [10, 20, 30, 20, 30, 10];
+for (let i = 0; i < arr2.length; i++) {
+    for (let j = i + 1; j < arr2.length; j++) {
+        if (arr2[i] == arr2[j]) {
+            console.log(arr2[i])
+        }
+
+    }
+
+}
+
+// 6 / ======>
+
+let arr3 = "madam"
+function palindromeWodes(str) {
+    let palindrome = "";
+    palindrome = str.split("").reverse("").join("");
+    if (str === palindrome) {
+        return "palindrome"
+    } else {
+        return "not palindrome"
+    }
+}
+
+console.log(palindromeWodes(arr3))
+
+// 7 / ======> 
+let arr4 = [10, 20, 30];
+let sum = 0;
+for (let i = 0; i < arr4.length; i++) {
+    sum += arr4[i]
+}
+console.log(sum)
+
+// 8 / ======> 
+let arr5 = [1, 2, 3, 4, 5, 6, 7, 8];
+let even = [];
+let odd = [];
+
+for (let i = 0; i < arr5.length; i++) {
+    if (arr5[i] % 2 === 0) {
+        even.push(arr5[i])
+    } else {
+        odd.push(arr5[i]);
+    }
+}
+console.log("Total Even:", even);
+console.log("Total Odd:", odd);
+
+// 9 / ======> 
+
+let marks = [45, 78, 90, 32, 65, 88];
+
+let result6 = marks.filter(a => a > 60)
+console.log(result6)
+
+// 9 / ======> 
+let str8 = "hello";
+let ar = {};
+
+for (let i = 0; i < str8.length; i++) {
+    let ch = str[i];
+
+    if (ar[ch]) {
+        ar[ch]++;
+    } else {
+        ar[ch] = 1
+    }
+}
+console.log(ar)
+
+// Date 12/28/2026  ====== > 
+
+// 1 / ======> 
+let num2 = [10, 20, 30, 83, 91];
+let largest1 = 0;
+let second = 0;
+
+for (let i = 0; i < num2.length; i++) {
+    if (num2[i] > largest1) {
+        second = largest1
+        largest1 = num2[i]
+    } else if (num2[i] > second && num2[i] !== largest) {
+        second = num2[i]
+    }
+}
+
+console.log("second" + second)
+
+// 2 / ======>  
+let str9 = "javascripat"
+let frequency2 = {};
+for (let i = 0; i < str9.length; i++) {
+    let char = str9[i];
+
+    if (frequency2[char]) {
+        frequency2[char]++;
+    } else {
+        frequency2[char] = 1;
+    }   
+
+}
+console.log(frequency2); 
+
+// 3 / ======>
+let arry = [10, 25, 5, 40, 30, 15]; 
+let largest2 = 0;
+let second1 = 0;
+
+for (let i = 0; i < arry.length; i++) {
+ if (arry[i] > largest2) {
+    second1 = largest2 
+    largest2 = arry[i]
+ }else if (arry[i] > second1 && arry[i] !== largest2){
+ second1 = arry[i]
+ }
+    
+}
+console.log(second1);
+console.log(largest2)
+
+// 4 / ======> 
+let wodes2 = "javascript programming";
+let Consonants =0;
+let vowels =0;
+
+for (let i = 0; i < wodes2.length; i++) {
+  let char =  wodes2[i] 
+  if ("aeiou".includes(wodes2[i])) {
+    vowels ++;
+  }else if (wodes2[i] !== "") {
+ Consonants++;
+  }
+}
+console.log(vowels)
+console.log(Consonants) 
+
+// 5 / ======>  
+
+    let students = [
+    { name: "Rahul", marks: 75 },
+    { name: "Amit", marks: 45 },
+    { name: "Priya", marks: 85 },
+    { name: "Neha", marks: 55 },
+    { name: "Jay", marks: 90 }
+]; 
+for (let key of students) {
+    if (key["marks"] >= 60) {
+        console.log(key["name"])
+    }
+}
