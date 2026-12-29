@@ -211,7 +211,7 @@
 
     <script>
         // fetch API ====== >
-       const API = "https://dummyjson.com/products?limit=200";
+        const API = "https://dummyjson.com/products?limit=200";
         //    html Element ====== >  
 
         const product = document.getElementById("product")
@@ -223,22 +223,22 @@
         const nextBtn = document.getElementById("nextBtn")
         const pageNumber = document.getElementById("pageNumber")
 
-        let allProducts = []; 
+        let allProducts = [];
 
         // pagination var ====== >
-        
-         let currentpage = 1;
-         let productsPerPage  = 8;
-         let filteredpage = [];
 
-            //  fetch API ===== > 
+        let currentpage = 1;
+        let productsPerPage = 20;
+        let filteredpage = [];
+
+        //  fetch API ===== > 
         fetch(API)
             .then((res) => {
                 return res.json();
             })
             .then((data) => {
                 allProducts = data.products;
-            filteredpage = allProducts
+                filteredpage = allProducts
                 displayProductus(allProducts);
             })
             .catch((error) => {
@@ -249,7 +249,11 @@
 
         function displayProductus(products) {
             product.innerHTML = "";
-            products.forEach((item) => {
+
+            let startindex = (currentpage - 1) * productsPerPage;
+            let endindex = startindex + productsPerPage;
+            let visibleproducts = products.slice(startindex, endindex)
+            visibleproducts.forEach((item) => {
                 product.innerHTML += `
     <div class="product-card">
         <img src="${item.thumbnail}" alt="${item.title}">
@@ -259,6 +263,7 @@
         <button>View Details</button>
     </div>
 `;
+                pageNumber.innerText = currentpage;
             });
         }
         // serch input value gate  ====== >
@@ -286,29 +291,50 @@
             })
             displayProductus(filteredcatagory);
         }
-        categoryFilter.addEventListener("change", catagoryProducts); 
+        categoryFilter.addEventListener("change", catagoryProducts);
 
         // price slot ====== > 
-      function priceslot () {
-        let sortvalue = sortFilter.value 
-       let sortedProducts  = [...allProducts]
-       if (sortvalue === "low") {
-        sortedProducts.sort((a,b) => {
-            return a.price - b.price ;
+        function priceslot() {
+            let sortvalue = sortFilter.value
+            let sortedProducts = [...allProducts]
+            if (sortvalue === "low") {
+                sortedProducts.sort((a, b) => { 
+                    return a.price - b.price;
+                })
+            } else if (sortvalue === "hight") {
+                sortedProducts.sort((a, b) => {
+                    return b.price - a.price;
+                })
+            } else if (sortvalue === "name") {
+                sortedProducts.sort((a, b) => {
+                    return a.title.localeCompare(b.title);
+                })
+            }
+            displayProductus(sortedProducts)
+        }
+        sortFilter.addEventListener("change", priceslot);
+
+        function allPagination(params) {
+        }
+        //    nextBtn ==== > 
+        nextBtn.addEventListener("click", () => {
+            let totalpages = Math.ceil(filteredpage.length / productsPerPage)
+            if (currentpage < totalpages) {
+                currentpage++;
+            }
+            displayProductus(filteredpage)
         })
-       }else if (sortvalue === "hight") {
-        sortedProducts.sort((a,b) => {
-      return b.price - a.price;
+
+        // previousBtn =====>
+
+        prevBtn.addEventListener("click", () => {
+            if (currentpage > 1) {
+                currentpage--;
+                displayProductus(filteredpage)
+            }
         })
-       }else if (sortvalue === "name") {
-        sortedProducts.sort((a,b) => {
-     return a.title.localeCompare(b.title);
-        })
-    }
-    displayProductus(sortedProducts)
-    }
-    sortFilter.addEventListener("change",priceslot)
-   </script>
+
+    </script>
 </body>
 
 </html>

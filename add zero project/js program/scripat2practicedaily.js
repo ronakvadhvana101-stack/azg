@@ -1150,55 +1150,135 @@ for (let i = 0; i < str9.length; i++) {
         frequency2[char]++;
     } else {
         frequency2[char] = 1;
-    }   
+    }
 
 }
-console.log(frequency2); 
+console.log(frequency2);
 
 // 3 / ======>
-let arry = [10, 25, 5, 40, 30, 15]; 
+let arry = [10, 25, 5, 40, 30, 15];
 let largest2 = 0;
 let second1 = 0;
 
 for (let i = 0; i < arry.length; i++) {
- if (arry[i] > largest2) {
-    second1 = largest2 
-    largest2 = arry[i]
- }else if (arry[i] > second1 && arry[i] !== largest2){
- second1 = arry[i]
- }
-    
+    if (arry[i] > largest2) {
+        second1 = largest2
+        largest2 = arry[i]
+    } else if (arry[i] > second1 && arry[i] !== largest2) {
+        second1 = arry[i]
+    }
+
 }
 console.log(second1);
 console.log(largest2)
 
 // 4 / ======> 
 let wodes2 = "javascript programming";
-let Consonants =0;
-let vowels =0;
+let Consonants = 0;
+let vowels = 0;
 
 for (let i = 0; i < wodes2.length; i++) {
-  let char =  wodes2[i] 
-  if ("aeiou".includes(wodes2[i])) {
-    vowels ++;
-  }else if (wodes2[i] !== "") {
- Consonants++;
-  }
+    let char = wodes2[i]
+    if ("aeiou".includes(wodes2[i])) {
+        vowels++;
+    } else if (wodes2[i] !== "") {
+        Consonants++;
+    }
 }
 console.log(vowels)
-console.log(Consonants) 
+console.log(Consonants)
 
 // 5 / ======>  
 
-    let students = [
+let students = [
     { name: "Rahul", marks: 75 },
     { name: "Amit", marks: 45 },
     { name: "Priya", marks: 85 },
     { name: "Neha", marks: 55 },
     { name: "Jay", marks: 90 }
-]; 
+];
 for (let key of students) {
     if (key["marks"] >= 60) {
         console.log(key["name"])
     }
 }
+
+// Date 12/29/2026 ======> 
+// 1/ ======>   
+let arr6 = [1, 2, 3, 4, 6, 7, 8, 9, 10];
+let missing = ""
+
+for (let i = 1; i <= 10; i++) {
+    if (!arr6.includes(i)) {
+        missing = i
+    }
+}
+console.log(missing)
+
+// 2/ ======>
+let arr7 = [2, 3, 4, 2, 5, 2, 3, 4, 2];
+let maxCount = 0;
+let mostFrequent = 0;
+
+for (let i = 0; i < arr7.length; i++) {
+    let count = 0;
+    for (let j = 0; j < arr7.length; j++) {
+        if (arr7[i] === arr7[j]) {
+            count++
+        }
+    }
+    if (count > maxCount) {
+        maxCount = count;
+        mostFrequent = arr7[i]
+    }
+}
+console.log("Most Frequent Number:", mostFrequent);
+console.log("Maximum Count:", maxCount);
+
+// 3/ ======>
+
+let str0 = "i am learning javascript";
+let result0 = "";
+
+let words0 = str0.split(" ");
+
+for (let i = 0; i < words0.length; i++) {
+
+    let firstLetter = words0[i].charAt(0).toUpperCase();
+
+    let remainingLetter = words0[i].slice(1);
+
+    result0 += firstLetter + remainingLetter + " ";
+
+}
+
+console.log(result0.trim());
+
+// 4/ ======> 
+
+let employees = [
+    { name: "Rahul", salary: 25000 },
+    { name: "Amit", salary: 45000 },
+    { name: "Priya", salary: 35000 },
+    { name: "Jay", salary: 20000 },
+    { name: "Neha", salary: 50000 }
+];
+
+for (const key of employees) {
+    if (key.salary > 30000) {
+        console.log(key.name)
+    }
+}
+    // 5/ ======> 
+    let arr8 = [1, 2, 3, 4, 5];
+    let arr9 = [3, 4, 5, 6, 7];
+
+    let arr10 =[] ;
+let arrq = arr8.concat(arr9); 
+
+for (let i = 0; i <arrq.length; i++) {
+ if (!arr10.includes(arrq[i])) {
+    arr10.push(arrq[i])
+ }   
+}
+console.log(arr10)  
