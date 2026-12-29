@@ -1,13 +1,31 @@
-// 6/  ===== > 
-function fabricon(n) {
-    let first = 0;
-    let second = 1 ;
+let student = {
+    name : "ronak",
 
-    for(let i = 1 ; i <= n ; i++) {
-        first + second 
-        first = second 
-        second + next 
+
+    reverce() {
+       let result = " "; 
+       for (let i =  this.name.length-1; i >= 0; i--) {
+       result += this.name[i]
+       
+       }
+       console.log(result)
     }
-    return second
+} 
+student.reverce();
+
+
+let vowels = "aeiou";
+
+function vowels1(str) {
+    let count = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (vowels.includes(str[i])) {
+            count++;
+        }
+    }
+
+    return count;
 }
-fabricon(5)
+
+console.log(vowels1("javascript"));
