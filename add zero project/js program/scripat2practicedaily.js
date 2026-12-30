@@ -312,7 +312,7 @@
 //     console.log(student[key])
 // }
 
-// // 20. Find students who scored more than 60 marks. ======>  
+// // 20. Find students who scored more than 60 marks1. ======>  
 // let students1 = [
 //     { name: "Raj", marks: 40 },
 //     { name: "Meet", marks: 75 },
@@ -1269,29 +1269,106 @@ for (const key of employees) {
         console.log(key.name)
     }
 }
-    // 5/ ======> 
-    let arr8 = [1, 2, 3, 4, 5];
-    let arr9 = [3, 4, 5, 6, 7];
+// 5/ ======> 
+let arr8 = [1, 2, 3, 4, 5];
+let arr9 = [3, 4, 5, 6, 7];
 
-    let arr10 =[] ;
-let arrq = arr8.concat(arr9); 
+let arr10 = [];
+let arrq = arr8.concat(arr9);
 
-for (let i = 0; i <arrq.length; i++) {
- if (!arr10.includes(arrq[i])) {
-    arr10.push(arrq[i])
- }   
+for (let i = 0; i < arrq.length; i++) {
+    if (!arr10.includes(arrq[i])) {
+        arr10.push(arrq[i])
+    }
 }
-console.log(arr10)  
-    // 5/ ======> 
-    let arr8 = [1, 2, 3, 4, 5];
-    let arr9 = [3, 4, 5, 6, 7];
+console.log(arr10)
 
-    let arr10 =[] ;
-let arrq = arr8.concat(arr9); 
+// date 12/30/2026 ======>
+// 1/ ====== >  
+let marks1 = [85, 67, 92, 45, 78];
+let total = 0;
+let highest = marks1[0];
+let lowest = marks1[0];
+for (let i = 0; i < marks1.length; i++) {
 
-for (let i = 0; i <arrq.length; i++) {
- if (!arr10.includes(arrq[i])) {
-    arr10.push(arrq[i])
- }   
+    total += marks1[i];
+
+    if (marks1[i] > highest) {
+        highest = marks1[i]
+    } if (marks1[i] < lowest) {
+        lowest = marks1[i]
+    }
 }
-console.log(arr10)  
+let average = total / marks1.length;
+
+    let grad;
+    if (average >= 90) {
+        grad = "A grade"
+    } else if (average >= 70) {
+        grad = "B grade"
+    } else if (average >= 50) {
+        grade = "C grade"
+    } else {
+        grad = "FAIL"
+    }
+
+console.log("total", total);
+console.log("highest", highest);
+console.log("lowest", lowest);
+console.log("average", average);
+console.log("grad", grad); 
+
+// 2/ ====== >  
+let str10 = "javascript programming";
+let frequency0 = {};
+
+for (let i = 0; i <str10.length; i++) {
+    let char = str10[i];
+
+    if (char === " ") {
+        continue;
+    }
+     if (frequency0[char]) {
+        frequency0[char]++;
+    } else {
+        frequency0[char] = 1;
+    }  
+}
+console.log("frequency0" , frequency0);
+
+let employees1 = [
+    { name: "Amit", salary: 25000 },
+    { name: "Rahul", salary: 45000 },
+    { name: "Neha", salary: 55000 },
+    { name: "Priya", salary: 35000 }
+];
+
+let totalSalary = 0;
+let highestsalary = employees1[0].salary;
+let highestName = employees1[0].name;
+
+for (let val of employees1) {
+
+    totalSalary += val.salary;
+
+    if (val.salary > 40000) {
+        console.log("High Salary:", val.name);
+    }
+
+    if (val.salary > highestsalary) {
+        highestsalary = val.salary;
+        highestName = val.name;
+    }
+
+    let increment = val.salary * 10 / 100;
+    let updatedSalary = val.salary + increment;
+
+    console.log("Updated Salary:", val.name, updatedSalary.toFixed(2));
+}
+
+let average0 = totalSalary / employees1.length;
+
+console.log("Total Salary Expense:", totalSalary);
+console.log("Average Salary:", average0);
+console.log("Highest Salary:", highestsalary);
+console.log("Highest Name:", highestName);
