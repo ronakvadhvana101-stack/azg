@@ -260,7 +260,7 @@
         <h3>${item.title}</h3>
         <p>Price: $${item.price}</p>
         <p>Category: ${item.category}</p>
-        <button>View Details</button>
+        <button onclick="viewDetails(${item.id})">View Details</button>
     </div>
 `;
                 pageNumber.innerText = currentpage;
@@ -298,7 +298,7 @@
             let sortvalue = sortFilter.value
             let sortedProducts = [...allProducts]
             if (sortvalue === "low") {
-                sortedProducts.sort((a, b) => { 
+                sortedProducts.sort((a, b) => {
                     return a.price - b.price;
                 })
             } else if (sortvalue === "hight") {
@@ -333,7 +333,11 @@
                 displayProductus(filteredpage)
             }
         })
-
+           
+            //  location a product details pages ======> 
+            function viewDetails(id) {
+                window.location.href = `productdetails.html?id=${id}`
+            }
     </script>
 </body>
 
