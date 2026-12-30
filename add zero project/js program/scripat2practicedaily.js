@@ -1282,3 +1282,16 @@ for (let i = 0; i <arrq.length; i++) {
  }   
 }
 console.log(arr10)  
+    // 5/ ======> 
+    let arr8 = [1, 2, 3, 4, 5];
+    let arr9 = [3, 4, 5, 6, 7];
+
+    let arr10 =[] ;
+let arrq = arr8.concat(arr9); 
+
+for (let i = 0; i <arrq.length; i++) {
+ if (!arr10.includes(arrq[i])) {
+    arr10.push(arrq[i])
+ }   
+}
+console.log(arr10)  
