@@ -1372,3 +1372,22 @@ console.log("Total Salary Expense:", totalSalary);
 console.log("Average Salary:", average0);
 console.log("Highest Salary:", highestsalary);
 console.log("Highest Name:", highestName);
+
+
+// date 12/31/2026 ====== >
+// 1/ =====> 
+    let numbers = [1, 2, 3, 5, 6, 8, 9, 10];  
+let sum1 = 0; 
+let missingNumber = [];
+for (let i = 0; i < numbers.length; i++) {
+ sum1 += numbers[i]   
+ if (!numbers.includes(i) ) {
+    missingNumber.push([i])
+ }
+}
+console.log("sum1",sum1)
+console.log("missingNumber" ,missingNumber)
+
+// 2/ =====> 
+
+let str11 = "JavaScript is a powerful programming language"; 

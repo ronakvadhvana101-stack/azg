@@ -4,14 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
 </head>
 <body>
-   <input type="text" id="input">
-
+   <h1 id="heading">local storage</h1>
+   <input type="text" id="user-name" placeholder="enter-your-name">
+   <button onclick="storedata">Show User name</button> 
 <script>
-document.getElementById("input").addEventListener("keyup , keydown , keypresed", function() {
-    console.log("Key Pressed");
-});
+    function storedata() {
+        let data =document.querySelector("#user-name").value; 
+        localStorage.getItem("#user-name" , data) 
+        console.log(data)    
+   document.querySelector("#heading").innerHTML=data
+    }
+
 </script>
+
 </body>
 </html>
