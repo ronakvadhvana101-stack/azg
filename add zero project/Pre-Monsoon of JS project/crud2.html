@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management UI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .form-box h2 {
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .add-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .table-box {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .table-header h2 {
+            color: #1e293b;
+        }
+
+        .search {
+            max-width: 250px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tbody td {
+            color: white;
+            background: #1e293b;
+        }
+
+        .edit-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Management System</h1>
+
+        <!-- Student Form -->
+        <div class="form-box">
+
+            <h2>Add Student</h2>
+
+            <div class="input-group">
+
+                <input type="text" id="name" placeholder="Enter First Name">
+
+                <input type="text" id="lastname" placeholder="Enter Last Name">
+
+                <input type="number" id="age" placeholder="Enter Age">
+
+                <input type="email" id="email" placeholder="Enter Email">
+
+                <input type="text" id="phone" placeholder="Enter Phone Number">
+
+                <select id="course">
+                    <option value="">Select Course</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BBA">BBA</option>
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                </select>
+
+            </div>
+
+            <button class="add-btn" id="submitBtn">
+                Add Student
+            </button>
+            <button class="add-btn" id="clearbtn">
+                clear
+            </button>
+
+        </div>
+
+        <!-- Student Table -->
+        <div class="table-box">
+
+            <div class="table-header">
+
+                <h2>Student List</h2>
+
+                <input type="text" class="search" id="search" placeholder="Search Student...">
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentList">
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    <script>
+        let name = document.getElementById("name")
+        let lastname = document.getElementById("lastname")
+        let age = document.getElementById("age")
+        let email = document.getElementById("email")
+        let phone = document.getElementById("phone")
+        let course = document.getElementById("course")
+        let submitBtn = document.getElementById("submitBtn")
+        let studentList = document.getElementById("studentList")
+        let clearbtn = document.getElementById("clearbtn")
+        let students = [];
+        let editIndex = null;
+        let searchInput = document.getElementById("search");
+
+        //  creat ======> 
+        submitBtn.addEventListener("click", function () {
+            let name = document.getElementById("name").value
+            let lastname = document.getElementById("lastname").value
+            let age = document.getElementById("age").value
+            let email = document.getElementById("email").value
+            let phone = document.getElementById("phone").value
+            let course = document.getElementById("course").value
+
+            if (name === "" || lastname === "" || age === "" ||
+                email === "" || phone === "" || course === "") {
+                alert("Please Fill All Fill")
+                return;
+            }
+            let student = {
+                name: name,
+                lastname: lastname,
+                age: age,
+                email: email,
+                phone: phone,
+                course: course
+            }
+            students.push(student)
+            console.log(students)
+            ShowStudents()
+        })
+        //    read ===== >  
+
+        function ShowStudents() {
+            studentList.innerHTML = "";
+
+            students.forEach(function (student, index) {
+                studentList.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${student.name}</td>
+                <td>${student.lastname}</td>
+                <td>${student.age}</td>
+                <td>${student.email}</td>
+                <td>${student.phone}</td>
+                <td>${student.course}</td>
+                <td>
+                    <button class="edit-btn" onclick="editStudent(${index})">Edit</button> <br>
+                    <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+            });
+        }
+
+        clearbtn.addEventListener("click", function () {
+            name.value = ""
+            lastname.value = ""
+            age.value = ""
+            email.value = ""
+            phone.value = ""
+            course.value = ""
+        })
+        // Edit data ======>
+        function editStudent(index) {
+            let student = students[index]
+
+            name.value = student.name;
+            lastname.value = student.lastname;
+            age.value = student.age;
+            email.value = student.email;
+            phone.value = student.phone;
+            course.value = student.course;
+
+            editIndex = index;
+            submitBtn.innerText = "Update Student"
+        }
+        // delete data ==== >   
+        function deleteStudent(index) {
+            students.splice(index, 1);
+
+            ShowStudents();
+        }
+        // search student ====== > 
+  searchInput.addEventListener("input" , function() {
+    let searchValue = searchInput.value.toLowerCase();
+    let filteredstudent=student.filter(function (student) {
+        return (
+            student.name.toLowerCase().includes(searchValue) || 
+             student.lastname.toLowerCase().includes(searchValue) ||
+              student.age.toLowerCase().includes(searchValue) ||
+               student.email.toLowerCase().includes(searchValue) ||
+                student.phone.toLowerCase().includes(searchValue) ||
+                 student.course.toLowerCase().includes(searchValue)
+        )
+    })
+    ShowStudents(filteredstudent)
+  })
+    </script>
+</body>
+
+</html>
