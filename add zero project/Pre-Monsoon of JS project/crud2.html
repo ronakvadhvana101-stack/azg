@@ -264,8 +264,16 @@
                 phone: phone,
                 course: course
             }
-            students.push(student)
-            console.log(students)
+            if (editIndex === null) {
+                students.push(student);
+            } else {
+                students[editIndex] = student;
+
+                editIndex = null;
+                submitBtn.innerText = "Add Student";
+            }
+
+            ShowStudents();
             ShowStudents()
         })
         //    read ===== >  
@@ -321,22 +329,22 @@
             ShowStudents();
         }
         // search student ====== > 
-  searchInput.addEventListener("input" , function() {
-    let searchValue = searchInput.value.toLowerCase();
-    let filteredstudent=student.filter(function (student) {
-        return (
-            student.name.toLowerCase().includes(searchValue) || 
-             student.lastname.toLowerCase().includes(searchValue) ||
-              student.age.toLowerCase().includes(searchValue) ||
-               student.email.toLowerCase().includes(searchValue) ||
-                student.phone.toLowerCase().includes(searchValue) ||
-                 student.course.toLowerCase().includes(searchValue)
-        )
-    })
-    ShowStudents(filteredstudent)
-  })
+        searchInput.addEventListener("input", function () {
+            let searchValue = searchInput.value.toLowerCase();
+            let filteredstudent = student.filter(function (student) {
+                return (
+                    student.name.toLowerCase().includes(searchValue) ||
+                    student.lastname.toLowerCase().includes(searchValue) ||
+                    student.age.toLowerCase().includes(searchValue) ||
+                    student.email.toLowerCase().includes(searchValue) ||
+                    student.phone.toLowerCase().includes(searchValue) ||
+                    student.course.toLowerCase().includes(searchValue)
+                )
+            })
+            ShowStudents(filteredstudent)
+        })
 
-  
+
     </script>
 </body>
 
