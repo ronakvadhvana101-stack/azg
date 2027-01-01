@@ -163,30 +163,30 @@
 
             <div class="input-group">
 
-                 <div>
-        <input type="text" id="name" placeholder="Enter First Name">
-        <span class="error" id="nameError"></span>
-    </div>
+                <div>
+                    <input type="text" id="name" placeholder="Enter First Name">
+                    <span class="error" id="nameError"></span>
+                </div>
 
-    <div>
-        <input type="text" id="lastname" placeholder="Enter Last Name">
-        <span class="error" id="lastnameError"></span>
-    </div>
+                <div>
+                    <input type="text" id="lastname" placeholder="Enter Last Name">
+                    <span class="error" id="lastnameError"></span>
+                </div>
 
-    <div>
-        <input type="number" id="age" placeholder="Enter Age">
-        <span class="error" id="ageError"></span>
-    </div>
+                <div>
+                    <input type="number" id="age" placeholder="Enter Age">
+                    <span class="error" id="ageError"></span>
+                </div>
 
-    <div>
-        <input type="email" id="email" placeholder="Enter Email">
-        <span class="error" id="emailError"></span>
-    </div>
+                <div>
+                    <input type="email" id="email" placeholder="Enter Email">
+                    <span class="error" id="emailError"></span>
+                </div>
 
-    <div>
-        <input type="text" id="phone" placeholder="Enter Phone Number">
-        <span class="error" id="phoneError"></span>
-    </div>
+                <div>
+                    <input type="text" id="phone" placeholder="Enter Phone Number">
+                    <span class="error" id="phoneError"></span>
+                </div>
                 <select id="course">
                     <option value="">Select Course</option>
                     <option value="BCA">BCA</option>
@@ -244,89 +244,170 @@
     </div>
     <script>
 
-        let name = document.getElementById("name")
-        let lastname = document.getElementById("lastname")
-        let age = document.getElementById("age")
-        let email = document.getElementById("email")
-        let phone = document.getElementById("phone")
-        let course = document.getElementById("course")
-        let submitBtn = document.getElementById("submitBtn")
-        let studentList = document.getElementById("studentList")
-        let clearbtn = document.getElementById("clearbtn")
-        let students     = JSON.parse(loca  lStorage.getItem("students")) || []
-        let editIndex = null;
-        let searchInput = document.getElementById("search");
-        //   data save ====== >
-        function saveData() {
-            localStorage.setItem("students", JSON.stringify(students));
-        }
+   
+let name = document.getElementById("name");
+let lastname = document.getElementById("lastname");
+let age = document.getElementById("age");
+let email = document.getElementById("email");
+let phone = document.getElementById("phone");
+let course = document.getElementById("course");
 
-        //  creat ======> 
-        submitBtn.addEventListener("click", function () {
-            let name = document.getElementById("name").value
-            let lastname = document.getElementById("lastname").value
-            let age = document.getElementById("age").value
-            let email = document.getElementById("email").value
-            let phone = document.getElementById("phone").value
-            let course = document.getElementById("course").value
+let submitBtn = document.getElementById("submitBtn");
+let studentList = document.getElementById("studentList");
+let clearbtn = document.getElementById("clearbtn");
+let searchInput = document.getElementById("search");
 
-            let namePattern = /^[A-Za-z ]{2,}$/;
-            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            let phonePattern = /^[0-9]{10}$/;
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let editIndex = null;
 
-            if (name === "" || lastname === "" || age === "" ||
-                email === "" || phone === "" || course === "") {
-                alert("Please Fill All Fill")
-                return;
-            }
-            if (!namePattern.test(name)) {
-                alert("Fist Name must countain only latter")
-                return false;
-            }
-            if (!namePattern.test(lastname)) {
-                alert("last Name Must countain only lattres")
-                return false;
-            }
-            if (age < 1 || age > 60) {
-                alert("age must be bitwine 18 and 60")
-                return false;
-            }
-            if (!emailPattern.test(email)) {
-                alert("please enter valid event")
-                return false;
-            }
-            if (!phonePattern.test(phone)) {
-                return ("phone number must containe execty 10 digits")
-                return false;
-            }
+// Save Data
+function saveData() {
+    localStorage.setItem("students", JSON.stringify(students));
+}
 
-            let student = {
-                name: name,
-                lastname: lastname,
-                age: age,
-                email: email,
-                phone: phone,
-                course: course
-            }
-            if (editIndex === null) {
-                students.push(student);
-            } else {
-                students[editIndex] = student;
+// Show Error
+function showError(input, message) {
+    let error = input.parentElement.querySelector(".error");
+    error.innerText = message;
+    error.style.color = "red";
+    error.style.fontSize = "12px";
+}
 
-                editIndex = null;
-                submitBtn.innerText = "Add Student";
-            }
+// Remove Error
+function removeError(input) {
+    let error = input.parentElement.querySelector(".error");
+    error.innerText = "";
+}
 
-            ShowStudents();
-            ShowStudents()
-        })
-        //    read ===== >  
+// Add / Update Student
+submitBtn.addEventListener("click", function () {
 
-        function ShowStudents() {
-            studentList.innerHTML = "";
+    let nameValue = name.value.trim();
+    let lastnameValue = lastname.value.trim();
+    let ageValue = age.value.trim();
+    let emailValue = email.value.trim();
+    let phoneValue = phone.value.trim();
+    let courseValue = course.value;
 
-            students.forEach(function (student, index) {
-                studentList.innerHTML += `
+    let namePattern = /^[A-Za-z ]{2,}$/;
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let phonePattern = /^[0-9]{10}$/;
+
+    let isValid = true;
+
+    // First Name
+    if (nameValue === "") {
+        showError(name, "Name is required");
+        isValid = false;
+    } else if (!namePattern.test(nameValue)) {
+        showError(name, "Only letters allowed");
+        isValid = false;
+    } else {
+        removeError(name);
+    }
+
+    // Last Name
+    if (lastnameValue === "") {
+        showError(lastname, "Lastname is required");
+        isValid = false;
+    } else if (!namePattern.test(lastnameValue)) {
+        showError(lastname, "Only letters allowed");
+        isValid = false;
+    } else {
+        removeError(lastname);
+    }
+
+    // Age
+    if (ageValue === "") {
+        showError(age, "Age is required");
+        isValid = false;
+    } else if (Number(ageValue) < 18 || Number(ageValue) > 60) {
+        showError(age, "Age must be 18 to 60");
+        isValid = false;
+    } else {
+        removeError(age);
+    }
+
+    // Email
+    if (emailValue === "") {
+        showError(email, "Email is required");
+        isValid = false;
+    } else if (!emailPattern.test(emailValue)) {
+        showError(email, "Enter valid email");
+        isValid = false;
+    } else {
+        removeError(email);
+    }
+
+    // Phone
+    if (phoneValue === "") {
+        showError(phone, "Phone is required");
+        isValid = false;
+    } else if (!phonePattern.test(phoneValue)) {
+        showError(phone, "Enter exactly 10 digits");
+        isValid = false;
+    } else {
+        removeError(phone);
+    }
+
+    // Course
+    if (courseValue === "") {
+        alert("Please select course");
+        isValid = false;
+    }
+
+    // Stop if invalid
+    if (!isValid) {
+        return;
+    }
+
+    // Create Object
+    let student = {
+        name: nameValue,
+        lastname: lastnameValue,
+        age: ageValue,
+        email: emailValue,
+        phone: phoneValue,
+        course: courseValue
+    };
+
+    if (editIndex === null) {
+        students.push(student);
+    } else {
+        students[editIndex] = student;
+        editIndex = null;
+        submitBtn.innerText = "Add Student";
+    }
+
+    saveData();
+    ShowStudents();
+    clearForm();
+});
+
+// Clear Form
+function clearForm() {
+    name.value = "";
+    lastname.value = "";
+    age.value = "";
+    email.value = "";
+    phone.value = "";
+    course.value = "";
+
+    removeError(name);
+    removeError(lastname);
+    removeError(age);
+    removeError(email);
+    removeError(phone);
+}
+
+// Read / Display Students
+function ShowStudents(data = students) {
+
+    studentList.innerHTML = "";
+
+    data.forEach(function (student, index) {
+
+        studentList.innerHTML += `
             <tr>
                 <td>${index + 1}</td>
                 <td>${student.name}</td>
@@ -336,76 +417,72 @@
                 <td>${student.phone}</td>
                 <td>${student.course}</td>
                 <td>
-                    <button class="edit-btn" onclick="editStudent(${index})">Edit</button> <br>
-                    <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+                    <button class="edit-btn"
+                    onclick="editStudent(${index})">Edit</button>
+
+                    <button class="delete-btn"
+                    onclick="deleteStudent(${index})">Delete</button>
                 </td>
             </tr>
         `;
-            });
-        }
-
-        clearbtn.addEventListener("click", function () {
-            name.value = ""
-            lastname.value = ""
-            age.value = ""
-            email.value = ""
-            phone.value = ""
-            course.value = ""
-        })
-        // Edit data ======>
-        function editStudent(index) {
-            let student = students[index]
-
-            name.value = student.name;
-            lastname.value = student.lastname;
-            age.value = student.age;
-            email.value = student.email;
-            phone.value = student.phone;
-            course.value = student.course;
-
-            editIndex = index;
-            submitBtn.innerText = "Update Student"
-        }
-        // delete data ==== >   
-        function deleteStudent(index) {
-            students.splice(index, 1);
-
-            ShowStudents();
-        }
-        // search student ====== > 
-        searchInput.addEventListener("input", function () {
-            let searchValue = searchInput.value.toLowerCase();
-            let filteredstudent = student.filter(function (student) {
-                return (
-                    student.name.toLowerCase().includes(searchValue) ||
-                    student.lastname.toLowerCase().includes(searchValue) ||
-                    student.age.toLowerCase().includes(searchValue) ||
-                    student.email.toLowerCase().includes(searchValue) ||
-                    student.phone.toLowerCase().includes(searchValue) ||
-                    student.course.toLowerCase().includes(searchValue)
-                )
-            })
-            ShowStudents(filteredstudent)
-        })
-
-        ShowStudents()
-
-
-       function showError(input, message) {
-
-    let error = input.parentElement.querySelector(".error");
-
-    error.innerText = message;
-    error.style.color = "red";
-    error.style.fontSize = "12px";
+    });
 }
-function removeError(input) {
 
-    let error = input.parentElement.querySelector(".error");
+// Clear Button
+clearbtn.addEventListener("click", function () {
+    clearForm();
+    editIndex = null;
+    submitBtn.innerText = "Add Student";
+});
 
-    error.innerText = "";
+// Edit Student
+function editStudent(index) {
+
+    let student = students[index];
+
+    name.value = student.name;
+    lastname.value = student.lastname;
+    age.value = student.age;
+    email.value = student.email;
+    phone.value = student.phone;
+    course.value = student.course;
+
+    editIndex = index;
+    submitBtn.innerText = "Update Student";
 }
- 
+
+// Delete Student
+function deleteStudent(index) {
+
+    students.splice(index, 1);
+
+    saveData();
+    ShowStudents();
+}
+
+// Search Student
+searchInput.addEventListener("input", function () {
+
+    let searchValue = searchInput.value.toLowerCase();
+
+    let filteredstudent = students.filter(function (student) {
+
+        return (
+            student.name.toLowerCase().includes(searchValue) ||
+            student.lastname.toLowerCase().includes(searchValue) ||
+            student.age.toString().includes(searchValue) ||
+            student.email.toLowerCase().includes(searchValue) ||
+            student.phone.includes(searchValue) ||
+            student.course.toLowerCase().includes(searchValue)
+        );
+    });
+
+    ShowStudents(filteredstudent);
+});
+
+// Initial Display
+ShowStudents();
+
     </script>
 </body>
 
