@@ -1301,40 +1301,40 @@ for (let i = 0; i < marks1.length; i++) {
 }
 let average = total / marks1.length;
 
-    let grad;
-    if (average >= 90) {
-        grad = "A grade"
-    } else if (average >= 70) {
-        grad = "B grade"
-    } else if (average >= 50) {
-        grade = "C grade"
-    } else {
-        grad = "FAIL"
-    }
+let grad;
+if (average >= 90) {
+    grad = "A grade"
+} else if (average >= 70) {
+    grad = "B grade"
+} else if (average >= 50) {
+    grade = "C grade"
+} else {
+    grad = "FAIL"
+}
 
 console.log("total", total);
 console.log("highest", highest);
 console.log("lowest", lowest);
 console.log("average", average);
-console.log("grad", grad); 
+console.log("grad", grad);
 
 // 2/ ====== >  
 let str10 = "javascript programming";
 let frequency0 = {};
 
-for (let i = 0; i <str10.length; i++) {
+for (let i = 0; i < str10.length; i++) {
     let char = str10[i];
 
     if (char === " ") {
         continue;
     }
-     if (frequency0[char]) {
+    if (frequency0[char]) {
         frequency0[char]++;
     } else {
         frequency0[char] = 1;
-    }  
+    }
 }
-console.log("frequency0" , frequency0);
+console.log("frequency0", frequency0);
 
 let employees1 = [
     { name: "Amit", salary: 25000 },
@@ -1376,18 +1376,114 @@ console.log("Highest Name:", highestName);
 
 // date 12/31/2026 ====== >
 // 1/ =====> 
-    let numbers = [1, 2, 3, 5, 6, 8, 9, 10];  
-let sum1 = 0; 
+let numbers = [1, 2, 3, 5, 6, 8, 9, 10];
+let sum1 = 0;
 let missingNumber = [];
 for (let i = 0; i < numbers.length; i++) {
- sum1 += numbers[i]   
- if (!numbers.includes(i) ) {
-    missingNumber.push([i])
- }
+    sum1 += numbers[i]
+    if (!numbers.includes(i)) {
+        missingNumber.push([i])
+    }
 }
-console.log("sum1",sum1)
-console.log("missingNumber" ,missingNumber)
+console.log("sum1", sum1)
+console.log("missingNumber", missingNumber)
 
 // 2/ =====> 
+let str01 = "JavaScript is a programming language";
+let word = "";
+let words01 = [];
+let logestWord = "";
+let smallWord = "";
 
-let str11 = "JavaScript is a powerful programming language"; 
+
+for (let i = 0; i < str01.length; i++) {
+    if (str01[i] !== " ") {
+        word += str01[i];
+    } else {
+        words01.push(word);
+        word = "";
+    }
+
+
+}
+words01.push(word);
+
+logestWord = words01[0]
+smallWord = words01[0]
+for (let i = 0; i < words01.length; i++) {
+    if (words01[i].length > logestWord.length) {
+        logestWord = words01[i];
+    } else if (words01[i].length < smallWord.length) {
+        smallWord = words01[i]
+    }
+}
+
+console.log("words01", words01);
+console.log("logestWord", logestWord.length)
+console.log("logestWord", logestWord)
+console.log("smallWord", smallWord)
+
+// 3/ ====== >  
+
+let numbers0 = [2, 5, 8, 11, 15, 17, 20, 23];
+let prime = [];
+let noneprime = [];
+let primesum = 0;
+for (let i = 0; i < numbers0.length; i++) {
+    let num = numbers0[i]
+    let isPrime = true
+    if (num < 2) {
+        isPrime = false
+    }
+    for (let j = 2; j < num; j++) {
+        if (num % j === 0) {
+            isPrime = false
+            break;
+        }
+    }
+    if (isPrime) {
+        prime.push(num);
+        primesum += num
+    } else {
+        noneprime.push(num)
+    }
+}
+console.log("prime", prime);
+console.log("noneprime", noneprime);
+console.log("primesum", primesum)
+
+// 4/ ====== > 
+let products = [
+    { name: "Laptop", price: 60000, discount: 10 },
+    { name: "Mobile", price: 25000, discount: 5 },
+    { name: "Watch", price: 5000, discount: 15 },
+    { name: "Headphone", price: 3000, discount: 20 }
+];
+let discountprise = 0;
+let finalprice = 0;
+let totalPrice = 0;
+let highestDiscount = 0;
+
+for (let key of products) {
+    for (let val in key) {
+   if (val === "discount") {
+    console.log(key[val])
+   }
+    }
+     discountprise = key.price * key.discount / 100 ;
+     finalprice = key.price - discountprise
+    totalPrice += finalprice;
+ 
+    if (key.discount > highestDiscount ) {
+        highestDiscount= key.discount
+    }
+    if (key.price > 10000) {
+        console.log("Above 10000:", key.name, key.price);
+    }
+     console.log("Product:", key.name);
+    console.log("Original Price:", key.price);
+    console.log("Discount Price:", discountprise);
+    console.log("Final Price:", finalprice);
+    console.log("-------------------");
+    console.log("highestDiscount" , highestDiscount)
+}

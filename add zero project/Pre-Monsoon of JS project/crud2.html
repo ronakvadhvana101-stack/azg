@@ -163,16 +163,30 @@
 
             <div class="input-group">
 
-                <input type="text" id="name" placeholder="Enter First Name">
+                 <div>
+        <input type="text" id="name" placeholder="Enter First Name">
+        <span class="error" id="nameError"></span>
+    </div>
 
-                <input type="text" id="lastname" placeholder="Enter Last Name">
+    <div>
+        <input type="text" id="lastname" placeholder="Enter Last Name">
+        <span class="error" id="lastnameError"></span>
+    </div>
 
-                <input type="number" id="age" placeholder="Enter Age">
+    <div>
+        <input type="number" id="age" placeholder="Enter Age">
+        <span class="error" id="ageError"></span>
+    </div>
 
-                <input type="email" id="email" placeholder="Enter Email">
+    <div>
+        <input type="email" id="email" placeholder="Enter Email">
+        <span class="error" id="emailError"></span>
+    </div>
 
-                <input type="text" id="phone" placeholder="Enter Phone Number">
-
+    <div>
+        <input type="text" id="phone" placeholder="Enter Phone Number">
+        <span class="error" id="phoneError"></span>
+    </div>
                 <select id="course">
                     <option value="">Select Course</option>
                     <option value="BCA">BCA</option>
@@ -229,6 +243,7 @@
 
     </div>
     <script>
+
         let name = document.getElementById("name")
         let lastname = document.getElementById("lastname")
         let age = document.getElementById("age")
@@ -238,9 +253,13 @@
         let submitBtn = document.getElementById("submitBtn")
         let studentList = document.getElementById("studentList")
         let clearbtn = document.getElementById("clearbtn")
-        let students = [];
+        let students     = JSON.parse(loca  lStorage.getItem("students")) || []
         let editIndex = null;
         let searchInput = document.getElementById("search");
+        //   data save ====== >
+        function saveData() {
+            localStorage.setItem("students", JSON.stringify(students));
+        }
 
         //  creat ======> 
         submitBtn.addEventListener("click", function () {
@@ -251,11 +270,36 @@
             let phone = document.getElementById("phone").value
             let course = document.getElementById("course").value
 
+            let namePattern = /^[A-Za-z ]{2,}$/;
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let phonePattern = /^[0-9]{10}$/;
+
             if (name === "" || lastname === "" || age === "" ||
                 email === "" || phone === "" || course === "") {
                 alert("Please Fill All Fill")
                 return;
             }
+            if (!namePattern.test(name)) {
+                alert("Fist Name must countain only latter")
+                return false;
+            }
+            if (!namePattern.test(lastname)) {
+                alert("last Name Must countain only lattres")
+                return false;
+            }
+            if (age < 1 || age > 60) {
+                alert("age must be bitwine 18 and 60")
+                return false;
+            }
+            if (!emailPattern.test(email)) {
+                alert("please enter valid event")
+                return false;
+            }
+            if (!phonePattern.test(phone)) {
+                return ("phone number must containe execty 10 digits")
+                return false;
+            }
+
             let student = {
                 name: name,
                 lastname: lastname,
@@ -344,7 +388,24 @@
             ShowStudents(filteredstudent)
         })
 
+        ShowStudents()
 
+
+       function showError(input, message) {
+
+    let error = input.parentElement.querySelector(".error");
+
+    error.innerText = message;
+    error.style.color = "red";
+    error.style.fontSize = "12px";
+}
+function removeError(input) {
+
+    let error = input.parentElement.querySelector(".error");
+
+    error.innerText = "";
+}
+ 
     </script>
 </body>
 
